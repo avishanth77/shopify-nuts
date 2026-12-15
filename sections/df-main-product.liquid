@@ -1,0 +1,53 @@
+{%- assign v = product.selected_or_first_available_variant -%}
+<section class="df-container df-pdp-grid">
+  <div class="df-pdp-box">
+    {%- if product.featured_media -%}
+      <img src="{{ product.featured_media | image_url: width: 900 }}" alt="{{ product.title | escape }}" style="width:100%;aspect-ratio:1/1;object-fit:contain;" width="900" height="900">
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+
+  <div class="df-pdp-box">
+    <div class="df-rating-pill" style="margin-bottom:10px;">
+      <span>{{ product.metafields.reviews.rating.value.rating | default: 4.8 | round: 1 }}</span><span>★</span>
+    </div>
+    <h1 style="font-size:clamp(1.4rem,3vw,2.1rem);">{{ product.title }}</h1>
+    <div class="df-card__prices" style="margin:12px 0 16px;">
+      <span class="df-price-now" style="font-size:1.6rem;">{{ v.price | money }}</span>
+      {%- if v.compare_at_price > v.price -%}
+        <span class="df-price-compare" style="font-size:1rem;">{{ v.compare_at_price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    {% form 'product', product %}
+      {%- unless product.has_only_default_variant -%}
+        <label for="df-variant-id" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Select Pack Size</label>
+        <select id="df-variant-id" name="id" style="width:100%;padding:12px;border-radius:10px;border:1.5px solid #D1D5DB;margin-bottom:16px;">
+          {%- for variant in product.variants -%}
+            <option value="{{ variant.id }}" {% if variant == v %}selected{% endif %}>{{ variant.title }} — {{ variant.price | money }}</option>
+          {%- endfor -%}
+        </select>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ v.id }}">
+      {%- endunless -%}
+
+      <div style="display:flex;gap:10px;margin-bottom:12px;">
+        <input type="number" name="quantity" value="1" min="1" style="width:74px;padding:10px;border-radius:10px;border:1.5px solid #D1D5DB;text-align:center;font-weight:700;">
+        <button type="submit" class="df-btn-primary" style="flex:1;" {% unless v.available %}disabled{% endunless %}>
+          {%- if v.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+        </button>
+      </div>
+      {{ form | payment_button }}
+    {% endform %}
+
+    <div style="margin-top:20px;font-size:0.92rem;color:#374151;">{{ product.description }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,53 @@
+<footer class="df-footer">
+  <div class="df-container">
+    <div class="df-footer__grid">
+      <div>
+        <div class="df-brand__name" style="font-size:1.15rem;">{{ shop.name | default: 'AL-NOOR-NUT' }}</div>
+        <div class="df-brand__sub" style="margin-bottom:10px;">{{ settings.brand_subtitle | default: 'ONLINE DRYFRUIT STORE' }}</div>
+        <p style="font-size:0.84rem;color:var(--df-muted);max-width:300px;margin:0;">
+          {{ section.settings.about_text | default: 'Fresh, hygienically packed dry fruits, nuts, and combo packs delivered straight to your doorstep.' }}
+        </p>
+      </div>
+
+      <div>
+        <h3 style="font-size:0.95rem;">Shop</h3>
+        <ul class="df-footer__list">
+          <li><a href="{{ routes.all_products_collection_url }}">All Products</a></li>
+          <li><a href="/collections">Categories</a></li>
+          <li><a href="{{ routes.cart_url }}">Your Cart</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="font-size:0.95rem;">Support</h3>
+        <ul class="df-footer__list">
+          <li><a href="{{ settings.support_url | default: '/pages/contact' }}">Contact Support</a></li>
+          <li><a href="/policies/shipping-policy">Shipping Policy</a></li>
+          <li><a href="/policies/refund-policy">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="font-size:0.95rem;">Legal</h3>
+        <ul class="df-footer__list">
+          <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/policies/terms-of-service">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #EEF0F2;padding-top:16px;font-size:0.78rem;color:var(--df-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+      <span>Powered by Shopify</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "about_text", "label": "Store summary", "default": "Fresh, hygienically packed dry fruits, nuts, and combo packs delivered straight to your doorstep." }
+  ]
+}
+{% endschema %}

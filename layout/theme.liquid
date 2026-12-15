@@ -1,0 +1,113 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="{{ settings.color_primary | default: '#10A31F' }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {{ content_for_header }}
+
+  {%- liquid
+    assign body_font = settings.type_body_font
+    assign header_font = settings.type_header_font
+    assign primary_color = settings.color_primary | default: '#10A31F'
+    assign primary_dark = settings.color_primary_dark | default: '#0B8217'
+    assign primary_brightness = primary_color | color_brightness
+    assign primary_dark_brightness = primary_dark | color_brightness
+
+    if primary_brightness <= 175
+      assign solid_accent = primary_color
+    elsif primary_dark_brightness <= 175
+      assign solid_accent = primary_dark
+    else
+      assign solid_accent = '#10A31F'
+    endif
+
+    if primary_dark_brightness <= 175
+      assign solid_accent_hover = primary_dark
+    elsif primary_brightness <= 175
+      assign solid_accent_hover = primary_color | color_darken: 10
+    else
+      assign solid_accent_hover = '#0B8217'
+    endif
+  -%}
+
+  <style>
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ header_font | font_face: font_display: 'swap' }}
+
+    :root {
+      --df-primary: {{ primary_color }};
+      --df-primary-dark: {{ primary_dark }};
+      --df-solid-accent: {{ solid_accent }};
+      --df-solid-accent-hover: {{ solid_accent_hover }};
+      --df-primary-soft: {{ settings.color_primary_soft | default: '#E8F8EA' }};
+      --df-bg: {{ settings.color_page_bg | default: '#F4F6F5' }};
+      --df-card: {{ settings.color_card_bg | default: '#FFFFFF' }};
+      --df-discount-bg: {{ settings.color_discount_bg | default: '#FFE4E6' }};
+      --df-discount-text: {{ settings.color_discount_text | default: '#DC2626' }};
+      --df-text: {{ settings.color_text_dark | default: '#111827' }};
+      --df-muted: {{ settings.color_text_muted | default: '#6B7280' }};
+      --df-border: #E5E7EB;
+      --df-font-heading: {{ header_font.family }}, {{ header_font.fallback_families }};
+      --df-font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+      --df-shadow: 0 4px 18px rgba(17, 24, 39, 0.05);
+      --df-shadow-lg: 0 10px 30px rgba(17, 24, 39, 0.09);
+      --df-container: 1280px;
+    }
+  </style>
+
+  {{ 'df-theme.css' | asset_url | stylesheet_tag }}
+
+  <script>
+    window.DF = {
+      routes: {
+        cart_url: '{{ routes.cart_url }}',
+        cart_add_url: '{{ routes.cart_add_url }}.js',
+        cart_change_url: '{{ routes.cart_change_url }}.js',
+        cart_get_url: '{{ routes.cart_url }}.js',
+        predictive_search_url: '{{ routes.predictive_search_url }}.json',
+        search_url: '{{ routes.search_url }}'
+      },
+      moneyFormat: {{ shop.money_format | json }},
+      freeShippingThreshold: {{ settings.free_shipping_threshold | default: 499 | times: 100 }},
+      cartDrawerEnabled: {{ settings.enable_cart_drawer | default: true | json }}
+    };
+    document.documentElement.classList.remove('no-js');
+  </script>
+</head>
+<body class="df-body template-{{ template.name | handle }}">
+  <a class="df-skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="df-main" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% render 'df-bottom-nav' %}
+
+  {% if settings.enable_cart_drawer %}
+    {% render 'df-cart-drawer' %}
+  {% endif %}
+
+  <script src="{{ 'df-app.js' | asset_url }}" defer="defer"></script>
+</body>
+</html>

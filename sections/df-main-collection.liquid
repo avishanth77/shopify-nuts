@@ -1,0 +1,36 @@
+<section class="df-container" style="padding-top:18px;padding-bottom:36px;">
+  <div class="df-cat-banner">
+    {%- if collection.image -%}
+      <img src="{{ collection.image | image_url: width: 1400 }}" alt="{{ collection.title | escape }}" class="df-cat-banner__img" width="1400" height="320">
+    {%- endif -%}
+    <div class="df-cat-banner__overlay"></div>
+    <div class="df-cat-banner__content">
+      <div class="df-cat-banner__eyebrow">CATEGORY</div>
+      <h1 class="df-cat-banner__title">{{ collection.title }}</h1>
+    </div>
+  </div>
+
+  {% paginate collection.products by 16 %}
+    <div class="df-product-grid">
+      {%- for product in collection.products -%}
+        {% render 'df-product-card', product: product %}
+      {%- else -%}
+        <p>No products in this collection yet.</p>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:28px;">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="df-btn-primary">{{ 'general.pagination.previous' | t }}</a>{%- endif -%}
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="df-btn-primary">{{ 'general.pagination.next' | t }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": []
+}
+{% endschema %}

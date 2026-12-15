@@ -1,0 +1,95 @@
+<header class="df-header">
+  <div class="df-container">
+    <div class="df-header__desktop-wrap">
+      <div class="df-header__top">
+        <div class="df-header__left">
+          <button type="button" class="df-menu-btn" data-df-menu-open aria-label="{{ 'general.accessibility.menu' | t }}">
+            {% render 'df-icons', name: 'menu' %}
+          </button>
+
+          <a href="{{ routes.root_url }}" class="df-brand">
+            <span class="df-brand__icon">
+              {%- if settings.logo != blank -%}
+                <img src="{{ settings.logo | image_url: width: 120 }}" alt="{{ shop.name | escape }}" width="40" height="40">
+              {%- else -%}
+                {% render 'df-icons', name: 'bolt' %}
+              {%- endif -%}
+            </span>
+            <div>
+              <div class="df-brand__name">{{ shop.name | default: 'AL-NOOR-NUT' }}</div>
+              <div class="df-brand__sub">{{ settings.brand_subtitle | default: 'ONLINE DRYFRUIT STORE' }}</div>
+            </div>
+          </a>
+        </div>
+
+        <a href="{{ routes.cart_url }}" class="df-cart-btn" data-df-cart-open aria-label="{{ 'general.accessibility.cart' | t }}">
+          {% render 'df-icons', name: 'cart' %}
+          <span class="df-cart-badge" data-df-cart-count>{{ cart.item_count }}</span>
+        </a>
+      </div>
+
+      <div class="df-header__search-row">
+        <form action="{{ routes.search_url }}" method="get" class="df-search-form" data-df-search>
+          <span class="df-search-icon">{% render 'df-icons', name: 'search' %}</span>
+          <label for="df-header-search" class="df-sr-only">Search products</label>
+          <input
+            id="df-header-search"
+            type="search"
+            name="q"
+            class="df-search-input"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            autocomplete="off"
+          >
+          <button type="submit" class="df-search-submit" aria-label="{{ 'general.accessibility.search' | t }}">
+            {% render 'df-icons', name: 'arrow-right' %}
+          </button>
+          <div class="df-search-dropdown" data-df-search-dropdown></div>
+        </form>
+      </div>
+
+      <nav aria-label="Desktop navigation" style="display:flex;align-items:center;justify-content:flex-end;gap:18px;">
+        <ul class="df-desktop-nav">
+          {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+            {%- for link in linklists[section.settings.menu].links -%}
+              <li><a href="{{ link.url }}" class="{% if link.active %}is-active{% endif %}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.root_url }}" class="{% if template.name == 'index' %}is-active{% endif %}">Home</a></li>
+            <li><a href="{{ routes.all_products_collection_url }}" class="{% if template.name == 'collection' %}is-active{% endif %}">Products</a></li>
+            <li><a href="{{ settings.support_url | default: '/pages/contact' }}">Support</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="df-drawer" data-df-menu-drawer>
+  <div class="df-drawer__backdrop" data-df-menu-close></div>
+  <div class="df-drawer__panel df-drawer__panel--left">
+    <div class="df-drawer__head">
+      <strong style="color:var(--df-primary);">{{ shop.name }}</strong>
+      <button type="button" class="df-menu-btn" data-df-menu-close aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'df-icons', name: 'close' %}
+      </button>
+    </div>
+    <div class="df-drawer__body">
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px;font-weight:700;font-size:1.02rem;">
+        <li><a href="{{ routes.root_url }}">Home</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">All Products</a></li>
+        <li><a href="/collections">Categories</a></li>
+        <li><a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a></li>
+        <li><a href="{{ settings.support_url | default: '/pages/contact' }}">Support</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "App Header + Search",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Desktop & Drawer Menu" }
+  ]
+}
+{% endschema %}

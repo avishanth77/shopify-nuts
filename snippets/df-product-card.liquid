@@ -1,0 +1,87 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign discount_pct = 0
+  if v.compare_at_price > v.price
+    assign diff = v.compare_at_price | minus: v.price
+    assign discount_pct = diff | times: 100 | divided_by: v.compare_at_price
+  endif
+  assign rating_val = product.metafields.reviews.rating.value.rating | default: 4.8 | round: 1
+  assign weight_txt = product.metafields.custom.pack_weight | default: ''
+  if weight_txt == blank and v.weight > 0
+    assign weight_txt = v.weight | weight_with_unit
+  endif
+  if weight_txt == blank and v.title != 'Default Title'
+    assign weight_txt = v.title
+  endif
+  if weight_txt == blank
+    assign weight_txt = '1 Kg'
+  endif
+-%}
+<article class="df-card">
+  <div class="df-card__top-badges">
+    {%- if settings.show_free_delivery_badge -%}
+      <span class="df-badge-delivery-top">
+        {% render 'df-icons', name: 'truck' %}
+        <span>{{ settings.free_delivery_label | default: 'FREE DELIVERY' }}</span>
+      </span>
+    {%- else -%}
+      <span></span>
+    {%- endif -%}
+
+    {%- if discount_pct > 0 -%}
+      <span class="df-badge-off">{{ discount_pct }}% OFF</span>
+    {%- endif -%}
+  </div>
+
+  <a href="{{ product.url }}" class="df-card__media">
+    {%- if product.featured_media -%}
+      <img
+        src="{{ product.featured_media | image_url: width: 520 }}"
+        alt="{{ product.featured_media.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="520"
+        height="520"
+      >
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </a>
+
+  <div class="df-rating-pill" aria-label="Rated {{ rating_val }} out of 5">
+    <span>{{ rating_val }}</span>
+    <span>★</span>
+  </div>
+
+  <h3 class="df-card__title">
+    <a href="{{ product.url }}">{{ product.title }}</a>
+  </h3>
+
+  <div class="df-card__weight">{{ weight_txt }}</div>
+
+  <div class="df-card__prices">
+    <span class="df-price-now">{{ v.price | money }}</span>
+    {%- if v.compare_at_price > v.price -%}
+      <span class="df-price-compare">{{ v.compare_at_price | money }}</span>
+    {%- endif -%}
+  </div>
+
+  {%- if settings.show_free_delivery_badge -%}
+    <div class="df-delivery-chip-row">
+      <span class="df-delivery-icon-circle">{% render 'df-icons', name: 'truck' %}</span>
+      <span class="df-delivery-chip">{{ settings.free_delivery_label | default: 'FREE DELIVERY' }}</span>
+    </div>
+  {%- endif -%}
+
+  <button
+    type="button"
+    class="df-add-btn"
+    data-df-quick-add="{{ v.id }}"
+    {% unless v.available %}disabled{% endunless %}
+  >
+    {%- if v.available -%}
+      {{ 'products.product.add_to_cart' | t }}
+    {%- else -%}
+      {{ 'products.product.sold_out' | t }}
+    {%- endif -%}
+  </button>
+</article>

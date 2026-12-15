@@ -1,0 +1,23 @@
+<section class="df-info-section">
+  <div class="df-container">
+    <div class="df-info-pill">
+      <span class="df-info-badge">{{ section.settings.badge_text | default: 'INFO' }}</span>
+      <div class="df-info-track">
+        <div class="df-info-text">
+          {{ section.settings.message }} &nbsp; • &nbsp; {{ section.settings.message }} &nbsp; • &nbsp; {{ section.settings.message }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Green Info Offer Bar",
+  "settings": [
+    { "type": "text", "id": "badge_text", "label": "Left badge label", "default": "INFO" },
+    { "type": "text", "id": "message", "label": "Scrolling offer text", "default": "BUNDLE OFFERS APPLY IN CART — FREE DELIVERY ON ALL COMBO PACKS" }
+  ],
+  "presets": [{ "name": "Green Info Offer Bar" }]
+}
+{% endschema %}

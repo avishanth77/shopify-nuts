@@ -1,0 +1,19 @@
+<nav class="df-bottom-nav" aria-label="Mobile app navigation">
+  <a href="{{ routes.root_url }}" class="df-bottom-nav__item{% if template.name == 'index' %} is-active{% endif %}">
+    {% render 'df-icons', name: 'home' %}
+    <span>Home</span>
+  </a>
+  <a href="{{ routes.all_products_collection_url }}" class="df-bottom-nav__item{% if template.name == 'collection' or template.name == 'product' %} is-active{% endif %}">
+    {% render 'df-icons', name: 'box' %}
+    <span>Products</span>
+  </a>
+  <a href="{{ routes.cart_url }}" class="df-bottom-nav__item{% if template.name == 'cart' %} is-active{% endif %}" data-df-cart-open>
+    {% render 'df-icons', name: 'cart' %}
+    <span class="df-bottom-nav__badge" data-df-cart-count>{{ cart.item_count }}</span>
+    <span>Cart</span>
+  </a>
+  <a href="{{ settings.support_url | default: '/pages/contact' }}" class="df-bottom-nav__item{% if template.name == 'page' %} is-active{% endif %}">
+    {% render 'df-icons', name: 'support' %}
+    <span>Support</span>
+  </a>
+</nav>

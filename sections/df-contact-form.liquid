@@ -1,0 +1,23 @@
+<section class="df-container" style="max-width:640px;padding-top:24px;padding-bottom:44px;">
+  <div class="df-pdp-box">
+    <h1>Customer Support</h1>
+    {% form 'contact' %}
+      {%- if form.posted_successfully? -%}
+        <p style="color:var(--df-primary);font-weight:700;">Message sent! Our support team will reply soon.</p>
+      {%- endif -%}
+      <div style="display:grid;gap:12px;margin-top:14px;">
+        <input type="text" name="contact[name]" placeholder="Your Name" required style="padding:12px;border-radius:10px;border:1.5px solid #D1D5DB;">
+        <input type="email" name="contact[email]" placeholder="Your Email" required style="padding:12px;border-radius:10px;border:1.5px solid #D1D5DB;">
+        <textarea name="contact[body]" rows="4" placeholder="How can we help with your order?" required style="padding:12px;border-radius:10px;border:1.5px solid #D1D5DB;"></textarea>
+        <button type="submit" class="df-btn-primary">Send Message</button>
+      </div>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Support Contact Form",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+<section class="df-container" style="padding-top:20px;padding-bottom:36px;">
+  <h1 style="margin-bottom:16px;">Search Results{% if search.terms != blank %}: "{{ search.terms }}"{% endif %}</h1>
+  <div class="df-product-grid">
+    {%- for item in search.results -%}
+      {%- if item.object_type == 'product' -%}
+        {% render 'df-product-card', product: item %}
+      {%- endif -%}
+    {%- else -%}
+      <p>{{ 'general.search.no_results' | t }}</p>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Search",
+  "settings": []
+}
+{% endschema %}

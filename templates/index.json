@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "info_bar": {
+      "type": "df-info-bar",
+      "settings": {
+        "badge_text": "INFO",
+        "message": "BUNDLE OFFERS APPLY IN CART \u2014 FREE DELIVERY ON ALL COMBO PACKS"
+      }
+    },
+    "hero_slider": {
+      "type": "df-hero-carousel",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "FREE DELIVERY",
+            "title": "Mega Dryfruit Sale",
+            "subtitle": "Handpicked premium dry fruits & value combo packs"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "COMBO OFFERS",
+            "title": "Save Big on 4Kg Packs",
+            "subtitle": "Almonds, Cashews, Pistachios & Raisins packed fresh"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2"
+      ],
+      "settings": {}
+    },
+    "category_catalog": {
+      "type": "df-category-catalog",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Dryfruit Combo"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Almonds"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Cashew Nuts"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Walnuts"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "Available Products",
+        "products_limit": 8
+      }
+    }
+  },
+  "order": [
+    "info_bar",
+    "hero_slider",
+    "category_catalog"
+  ]
+}

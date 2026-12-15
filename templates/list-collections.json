@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "df-main-list-collections",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

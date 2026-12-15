@@ -1,0 +1,10 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head><meta charset="utf-8"><title>{{ shop.name }} Gift Card</title>{{ content_for_header }}</head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:60px 20px;">
+  <h1>{{ shop.name }} Gift Card</h1>
+  <p style="font-size:2rem;color:#10A31F;font-weight:800;">{{ gift_card.balance | money }}</p>
+  <p>{{ gift_card.code | format_code }}</p>
+</body>
+</html>
