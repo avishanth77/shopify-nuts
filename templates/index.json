@@ -1,10 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "info_bar": {
       "type": "df-info-bar",
       "settings": {
         "badge_text": "INFO",
-        "message": "BUNDLE OFFERS APPLY IN CART \u2014 FREE DELIVERY ON ALL COMBO PACKS"
+        "message": "BUNDLE OFFERS APPLY IN CART — FREE DELIVERY ON ALL COMBO PACKS"
       }
     },
     "hero_slider": {
@@ -13,9 +22,11 @@
         "s1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/Premium_Nuts_and_Dried_Fruits_Still_Life.png",
             "eyebrow": "FREE DELIVERY",
             "title": "Mega Dryfruit Sale",
-            "subtitle": "Handpicked premium dry fruits & value combo packs"
+            "subtitle": "Handpicked premium dry fruits & value combo packs",
+            "link": ""
           }
         },
         "s2": {
@@ -23,7 +34,8 @@
           "settings": {
             "eyebrow": "COMBO OFFERS",
             "title": "Save Big on 4Kg Packs",
-            "subtitle": "Almonds, Cashews, Pistachios & Raisins packed fresh"
+            "subtitle": "Almonds, Cashews, Pistachios & Raisins packed fresh",
+            "link": ""
           }
         }
       },
@@ -39,25 +51,29 @@
         "c1": {
           "type": "category",
           "settings": {
-            "title": "Dryfruit Combo"
+            "title": "Dryfruit Combo",
+            "collection": ""
           }
         },
         "c2": {
           "type": "category",
           "settings": {
-            "title": "Almonds"
+            "title": "Almonds",
+            "collection": ""
           }
         },
         "c3": {
           "type": "category",
           "settings": {
-            "title": "Cashew Nuts"
+            "title": "Cashew Nuts",
+            "collection": ""
           }
         },
         "c4": {
           "type": "category",
           "settings": {
-            "title": "Walnuts"
+            "title": "Walnuts",
+            "collection": ""
           }
         }
       },
